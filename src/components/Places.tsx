@@ -19,7 +19,7 @@ export function Places() {
   const rivers = useMemo(() => RIVERS.map((r) => ({ ...r, pieces: chunk(r.points, 4) })), []);
 
   return (
-    <section className="places" aria-labelledby="places-title">
+    <section className="places" aria-label="বাংলাদেশের মানচিত্র">
       <DistrictMap land={land}>
         <g className="map-grid">
           {LONGITUDES.map((lon) => {
@@ -77,16 +77,6 @@ export function Places() {
           ))}
         </g>
       </DistrictMap>
-
-      <div className="places-copy">
-        <h2 id="places-title" data-reveal>
-          বাংলাদেশের প্রতিটি জায়গা,
-          <br />
-          প্রতিটি নাম,
-          <br />
-          প্রতিটি গল্পের খোঁজে।
-        </h2>
-      </div>
     </section>
   );
 }

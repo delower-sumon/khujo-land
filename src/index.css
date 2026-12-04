@@ -165,13 +165,13 @@
   line-height: 1;
 }
 
-.brand-star {
-  width: 0.82em;
-  height: 0.82em;
+.brand-logo {
+  height: 1.95rem;
+  width: auto;
   align-self: center;
-  color: var(--color-vermillion);
-  animation: spin 20s linear infinite;
-  animation-play-state: var(--play, running);
+  object-fit: contain;
+  margin-inline: -0.25rem;
+  transform: translateY(-0.22rem);
 }
 
 .brand-en {
@@ -179,12 +179,6 @@
   font-size: 1.25rem;
   font-style: italic;
   line-height: 1;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* ─────────────────────────────  opening  ───────────────────────────── */
@@ -333,25 +327,9 @@
   color: var(--color-ink-soft);
 }
 
-.places-copy h2 {
-  font-size: clamp(1.75rem, min(3vw, 5.4vh), 2.9rem);
-  line-height: 1.38;
-  color: var(--color-ink);
-  text-align: center;
-}
-
 @media (min-width: 860px) {
-  .places {
-    grid-template-columns: minmax(0, 27rem) minmax(0, 36rem);
-    gap: clamp(2.5rem, 6vw, 6rem);
-  }
-
   .map-wrap {
-    width: 100%;
-  }
-
-  .places-copy h2 {
-    text-align: left;
+    width: min(100%, 27rem);
   }
 }
 
@@ -404,9 +382,5 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  .brand-star {
-    animation: none !important;
   }
 }
