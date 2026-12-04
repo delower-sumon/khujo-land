@@ -1,0 +1,321 @@
+/* Scene layers — every loop animates transform / opacity only. */
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: var(--grain);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────  opening: river at dawn  ───────────────────────────── */
+
+.opening-scene {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  height: 46vh;
+  min-height: 300px;
+  overflow: visible;
+}
+
+/* the river dissolves into the page that follows */
+.opening-scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  height: 24%;
+  background: linear-gradient(
+    to top,
+    var(--color-paper) 0%,
+    rgba(246, 241, 227, 0.7) 45%,
+    rgba(246, 241, 227, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* soft drifting warmth behind the headline */
+.hero-aura {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: 64rem;
+  height: 64rem;
+  margin-left: -32rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 149, 74, 0.2),
+    rgba(212, 64, 43, 0.06) 55%,
+    transparent
+  );
+  animation: aura 26s ease-in-out infinite alternate;
+  animation-play-state: var(--play);
+  will-change: transform, opacity;
+}
+
+@keyframes aura {
+  from {
+    transform: translate3d(-5%, -3%, 0) scale(0.94);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.hero-mist {
+  position: absolute;
+  inset: 49% -14% auto -14%;
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(246, 241, 227, 0.72) 42%,
+    rgba(246, 241, 227, 0.5) 62%,
+    transparent
+  );
+  animation: driftX 30s ease-in-out infinite alternate;
+  animation-play-state: var(--play);
+  will-change: transform;
+}
+
+@keyframes driftX {
+  from {
+    transform: translate3d(-3.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(3.5%, 0, 0);
+  }
+}
+
+.hero-boat {
+  animation: boat 118s linear infinite;
+  animation-delay: -52s;
+  animation-play-state: var(--play);
+  will-change: transform;
+}
+
+@keyframes boat {
+  from {
+    transform: translate(1420px, 0);
+  }
+  to {
+    transform: translate(-260px, 0);
+  }
+}
+
+.hero-birds {
+  animation: birds 74s linear infinite;
+  animation-delay: -18s;
+  animation-play-state: var(--play);
+  will-change: transform;
+}
+
+@keyframes birds {
+  from {
+    transform: translate(1150px, 26px);
+  }
+  to {
+    transform: translate(-160px, -34px);
+  }
+}
+
+.bird {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap 1.25s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+  animation-play-state: var(--play);
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.3);
+  }
+}
+
+.shimmer {
+  animation: shimmer 3.8s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+  animation-play-state: var(--play);
+}
+
+@keyframes shimmer {
+  from {
+    opacity: 0.18;
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    opacity: 0.85;
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.reeds {
+  animation: sway 7.5s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+  animation-play-state: var(--play);
+  transform-origin: var(--ox, 0px) 560px;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.7deg);
+  }
+  to {
+    transform: rotate(1.7deg);
+  }
+}
+
+/* ─────────────────────────────  the map  ───────────────────────────── */
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.map:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.map:focus-visible {
+  outline: 1px solid var(--color-ink-soft);
+  outline-offset: 5px;
+}
+
+.map-grid line {
+  stroke: var(--color-ink);
+  stroke-opacity: 0.08;
+  stroke-width: 0.5;
+}
+
+.map-grid text {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  fill: var(--color-ink);
+  fill-opacity: 0.5;
+}
+
+.map-fill {
+  fill: #7fa083;
+  fill-opacity: 0.13;
+  opacity: 0;
+  animation: fade 1.4s ease 0.5s forwards;
+  animation-play-state: var(--play);
+}
+
+/* lines draw in piece by piece — opacity only, so it stays on the GPU */
+.map-chunk {
+  opacity: 0;
+  animation: chunk 0.45s ease forwards;
+  animation-delay: calc(var(--start, 0ms) + var(--i, 0) * var(--step, 40ms));
+  animation-play-state: var(--play);
+}
+
+@keyframes chunk {
+  to {
+    opacity: 1;
+  }
+}
+
+.map-border path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-island {
+  opacity: 0;
+  animation: fade 0.8s ease 1.5s forwards;
+  animation-play-state: var(--play);
+}
+
+.map-river path {
+  fill: none;
+  stroke: #8fb4b3;
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-river--main path {
+  stroke: #6c9ea3;
+  stroke-width: 1.45;
+}
+
+.map-place circle {
+  fill: var(--color-ink);
+  opacity: 0;
+  animation: fade 0.5s ease forwards;
+  animation-delay: calc(1.8s + var(--i) * 55ms);
+  animation-play-state: var(--play);
+}
+
+.map-place text {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: fade 0.6s ease forwards;
+  animation-delay: calc(2.05s + var(--i) * 55ms);
+  animation-play-state: var(--play);
+}
+
+@media (max-width: 640px) {
+  .map-grid text {
+    font-size: 12px;
+  }
+
+  .map-place text {
+    font-size: 15px;
+    stroke-width: 3.6px;
+  }
+}
+
+/* ─────────────────────────────  reduced motion  ───────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aura,
+  .hero-mist,
+  .hero-boat,
+  .hero-birds,
+  .bird,
+  .shimmer,
+  .reeds {
+    animation: none !important;
+  }
+
+  /* the map is simply there, fully drawn */
+  .map-fill,
+  .map-chunk,
+  .map-island,
+  .map-place circle,
+  .map-place text {
+    animation: none !important;
+    opacity: 1;
+  }
+}
